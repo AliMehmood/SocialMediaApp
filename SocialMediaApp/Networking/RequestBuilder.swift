@@ -13,32 +13,22 @@ final class RequestBuilder{
     fileprivate init(){}
     
     // MARK: Custom Request
-    func getRequestForPosts(userId: Int) -> URLRequest{
+    func requestForPosts(userId: Int, post: Post? = nil, httpMethod : String) -> URLRequest{
         let url = URL.init(string: Constants.URLConstants.getPostsAPI.rawValue)
         var request =  URLRequest.init(url: url! )
-        request.httpMethod = "GET"
+        request.httpMethod = httpMethod
+        
+        let postObject = post.flatMap { p in try? JSONSerialization.data(withJSONObject: p, options: []) }
         
         var jsonPayload : [String: Any] = [:]
         jsonPayload["userId"] = userId
+        jsonPayload["post"] = postObject.flatMap { $0 }
         
         request.httpBody = try? JSONSerialization.data(withJSONObject: jsonPayload, options: [])
         return request
     }
     
-    func getRequestForCreatePosts(userId: Int, post: Post) -> URLRequest{
-        let url = URL.init(string: Constants.URLConstants.getPostsAPI.rawValue)
-        var request =  URLRequest.init(url: url! )
-        let postObject =  try? JSONSerialization.data(withJSONObject: post, options: [])
-        
-        var jsonPayload : [String: Any] = [:]
-        jsonPayload["userId"] = userId
-        jsonPayload["post"] = postObject
-        
-        request.httpBody = try? JSONSerialization.data(withJSONObject: jsonPayload)
-        return request
-    }
-    
-    func getRequestForPostComment(userId: Int, postId: Int, comment: Comment) -> URLRequest{
+    func requestForComment(userId: Int, postId: Int, comment: Comment, httpMethod : String) -> URLRequest{
         let url = URL.init(string: Constants.URLConstants.getPostsAPI.rawValue)?
             .appendingPathComponent("userId=\(userId)")
         var request =  URLRequest.init(url: url! )

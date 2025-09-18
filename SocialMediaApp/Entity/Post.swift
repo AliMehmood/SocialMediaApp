@@ -12,18 +12,17 @@ import SwiftData
 @Model
 class Post : Codable {
     var id: Int?
-    var user: User?
     var text: String?
     var imageUrl: URL?
     var createdAt: Date?
     var likesCount: Int?
-    var comments: [Comment]?
+    @Relationship(deleteRule: .cascade ) var comments: [Comment]?
     var assets: [AssetsType]?
     
     
     init(id: Int, user: User, text: String, imageUrl: URL? = nil, createdAt: Date, comments: [Comment], assets: [AssetsType], likesCount : Int) {
         self.id = id
-        self.user = user
+//        self.user = user
         self.text = text
         self.imageUrl = imageUrl
         self.createdAt = createdAt
@@ -35,7 +34,7 @@ class Post : Codable {
     required init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id  = try container.decode(Int.self, forKey: .id)
-        user = try container.decode(User.self, forKey: .user)
+//        user = try container.decode(User.self, forKey: .user)
         text = try container.decode(String.self, forKey: .text)
         imageUrl = try container.decodeIfPresent(URL.self, forKey: .imageUrl)
         createdAt = try container.decode(Date.self, forKey: .createdAt)
@@ -46,7 +45,7 @@ class Post : Codable {
     func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(id, forKey: .id)
-        try container.encodeIfPresent(user, forKey: .user)
+//        try container.encodeIfPresent(user, forKey: .user)
         try container.encodeIfPresent(text, forKey: .text)
         try container.encodeIfPresent(imageUrl, forKey: .imageUrl)
         try container.encodeIfPresent(createdAt, forKey: .createdAt)
@@ -57,7 +56,7 @@ class Post : Codable {
     
     enum CodingKeys: String, CodingKey {
         case id
-        case user
+//        case user
         case text
         case imageUrl
         case createdAt

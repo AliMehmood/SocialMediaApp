@@ -7,9 +7,8 @@
 
 import Foundation
 struct Constants{
+    let BASEURL = "https://2e7e5cb8-94c4-47f2-91bd-acf7895bea58.mock.pstmn.io"
     enum URLConstants : String {
-        case getPostsAPI = "https://www.example.com/posts/getAll?userId="
-        case createPostAPI = "https://www.example.com/posts/create"
-        case createCommentAPI = "https://www.example.com/posts/{postId}/comments/create"
+        case getPostsAPI = "/posts"
     }
 }

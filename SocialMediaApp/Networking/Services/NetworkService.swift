@@ -16,19 +16,19 @@ final class NetworkService: NSObject, ServiceProtocol {
     fileprivate override init() {}
     
     func fetchPosts(userId: Int, pageIndex: Int, pageSize: Int) -> AnyPublisher<[Post], any Error> {
-        let request = RequestBuilder.shared.getRequestForPosts(userId: userId)
+        let request = RequestBuilder.shared.requestForPosts(userId: userId, httpMethod: "GET")
         let publisher : AnyPublisher<[Post], Error> = self.requestManager.performRequest(request: request)
         return publisher
     }
     
     func createPost(userId: Int, post: Post) {
-        let request = RequestBuilder.shared.getRequestForCreatePosts(userId: userId, post: post)
+        let request = RequestBuilder.shared.requestForPosts(userId: userId, post: post, httpMethod: "POST")
         let _ : AnyPublisher<[Post], Error> = self.requestManager.performRequest(request: request)
 //        return publisher
     }
     
     func createComment(userId: Int, postId: Int, comment: Comment) {
-        let request = RequestBuilder.shared.getRequestForPostComment(userId: userId, postId: postId, comment: comment)
+        let request = RequestBuilder.shared.requestForComment(userId: userId, postId: postId, comment: comment, httpMethod: "POST")
         let _ : AnyPublisher<[Post], Error> = self.requestManager.performRequest(request: request)
     }
 }

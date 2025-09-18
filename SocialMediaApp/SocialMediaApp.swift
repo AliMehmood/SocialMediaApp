@@ -27,7 +27,7 @@ struct SocialMediaApp: App {
 
     var body: some Scene {
         WindowGroup {
-            HomeView()
+            HomeRouter().createModule(dbContext: sharedModelContainer.mainContext)
         }
         .modelContainer(sharedModelContainer)
     }

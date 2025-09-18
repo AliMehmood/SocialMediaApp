@@ -15,14 +15,13 @@ import SwiftUI
 final class DBService: NSObject, ServiceProtocol {
     
     
-    
-    
-    @Environment(\.modelContext) private var modelContext
+    private var modelContext : ModelContext?
     @Query var posts : [Post]
+    @Query var user : User
     
-    static let shared = DBService.init()
-    
-    fileprivate override init() {}
+    init(_ context: ModelContext) {
+        self.modelContext = context
+    }
     
     func fetchPosts(userId: Int, pageIndex: Int, pageSize: Int) -> AnyPublisher<[Post], any Error> {
         return Future<[Post], Error> {[weak self] promise in
@@ -32,19 +31,19 @@ final class DBService: NSObject, ServiceProtocol {
     }
     
     func createPost(userId: Int, post: Post) {
-        modelContext.insert(post)
+        self.user.posts.append(post)
+        modelContext?.insert(user)
     }
     
     func deletePosts(postId: Int) {
         if let post = posts.first(where: { $0.id == postId }) {
-            modelContext.delete(post)
+            modelContext?.delete(post)
         }
     }
     
     func createComment(userId: Int, postId: Int, comment: Comment) {
-        if let post = posts.first(where: { $0.id == postId && ($0.user?.id ?? 0 ) == userId  }) {
-            modelContext.insert(comment)
-        }
+        
+        self.user.posts.first(where: { $0.id == postId })?.comments?.append(comment)
     }
     
     

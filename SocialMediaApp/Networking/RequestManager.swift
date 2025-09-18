@@ -22,6 +22,7 @@ final class RequestManager: NSObject {
     // use singleton pattern
     static let shared = RequestManager()
     fileprivate override init() {}
+    var cancellableBag : Set<AnyCancellable> = []
     
     fileprivate let sessionManager: URLSession = {
         return getSession()
@@ -34,14 +35,31 @@ final class RequestManager: NSObject {
     }
     
     func performRequest<T: Codable>(request:URLRequest) -> AnyPublisher<T, Error>  {
-        guard let url = request.url else {
-            return Fail(error: RequestError.badURL).eraseToAnyPublisher()
-        }
-        
-        return sessionManager.dataTaskPublisher(for: url)
-            .map(\.data)
-            .decode(type: T.self, decoder: JSONDecoder())
-            .eraseToAnyPublisher()
+        return Future<T, Error> {promise in
+            guard let url = request.url else {
+                return promise(.failure(RequestError.badURL))
+            }
+            
+            self.sessionManager.dataTaskPublisher(for: url)
+                .map(\.data)
+                .decode(type: T.self, decoder: JSONDecoder())
+                .receive(on: RunLoop.main)
+                .sink { completion in
+                    
+                    switch completion {
+                    case .failure(let error):
+                        print("Error: \(error)")
+                    case .finished:
+                        break
+                    }
+                    
+                } receiveValue: { data in
+                    promise(.success(data))
+                }
+                .store(in: &self.cancellableBag)
+
+            
+        }.eraseToAnyPublisher()
         
     }
     

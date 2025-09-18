@@ -7,9 +7,11 @@
 
 import SwiftUI
 import SwiftData
+import Combine
 
 struct HomeView: View {
     @Environment(\.modelContext) private var modelContext
+    var presenter = PassthroughSubject<HomePresenter, Never>()
     @Query private var items: [Post]
 
     var body: some View {
