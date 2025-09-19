@@ -7,7 +7,6 @@
 
 import Foundation
 import Combine
-import SwiftUICore
 
 class HomePresenter {
     
@@ -24,9 +23,9 @@ class HomePresenter {
     
     func startFetchingPosts() {
         
-        var userId : Int = 1
-        var pageIndex : Int = 1
-        var pageSize : Int = 10
+        let userId : Int = 1
+        let pageIndex : Int = 1
+        let pageSize : Int = 10
         
         let _ = self.interactor?.sink {[weak self] interactor in
             guard let self = self else { return }
@@ -48,12 +47,4 @@ class HomePresenter {
     }
     
 
-}
-
-extension HomePresenter{
-    
-    func reposFetchedSuccess(postsArray: [Post]) {
-        self.posts = postsArray
-    }
-    
 }

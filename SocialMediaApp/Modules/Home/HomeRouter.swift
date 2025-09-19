@@ -16,14 +16,13 @@ class HomeRouter {
         // Clean Arch style initialization, bottom-up
         
         let interactor = HomeInteractor.init(dbService: DBService.init(dbContext), networkService: NetworkService.shared)
-        
         let presenter = HomePresenter()
+        var view = HomeView()
+        
         presenter.router =  PassthroughSubject<HomeRouter, Never>()
         presenter.router?.send(self)
         presenter.interactor = PassthroughSubject<HomeInteractor, Never>()
         presenter.interactor?.send(interactor)
-        
-        var view = HomeView()
         
         view.presenter = PassthroughSubject<HomePresenter, Never>()
         view.presenter.send(presenter)

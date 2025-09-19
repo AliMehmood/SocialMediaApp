@@ -12,8 +12,8 @@ import SwiftData
 struct SocialMediaApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Post.self,
             User.self,
+            Post.self,
             Comment.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)

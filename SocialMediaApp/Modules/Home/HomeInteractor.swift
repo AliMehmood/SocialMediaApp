@@ -9,7 +9,7 @@ import Foundation
 import Combine
 import SwiftUICore
 
-class HomeInteractor : ObservableObject {
+class HomeInteractor {
     
     //Important: Router will initialize these 2 services
     var networkService: NetworkService?

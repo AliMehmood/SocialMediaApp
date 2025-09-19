@@ -12,36 +12,41 @@ import Combine
 struct HomeView: View {
     @Environment(\.modelContext) private var modelContext
     var presenter = PassthroughSubject<HomePresenter, Never>()
-    @Query private var items: [Post]
 
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-//                        Text("Item at \(item.name, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-//                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
+        self.presenter.sink { postsArray in
+            
+            NavigationSplitView {
+                List {
+                    postsArray.posts.forEach { post in
+                        NavigationLink {
+    //                        Text("Item at \(item.name, format: Date.FormatStyle(date: .numeric, time: .standard))")
+                        } label: {
+    //                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
+                        }
+                    }
+                    .onDelete { index in
+                        deleteItems(offsets: index)
                     }
                 }
-                .onDelete(perform: deleteItems)
-            }
-#if os(macOS)
-            .navigationSplitViewColumnWidth(min: 180, ideal: 200)
-#endif
-            .toolbar {
-#if os(iOS)
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-#endif
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
+    #if os(macOS)
+                .navigationSplitViewColumnWidth(min: 180, ideal: 200)
+    #endif
+                .toolbar {
+    #if os(iOS)
+                    ToolbarItem(placement: .navigationBarTrailing) {
+                        EditButton()
+                    }
+    #endif
+                    ToolbarItem {
+                        Button(action: addItem) {
+                            Label("Add Item", systemImage: "plus")
+                        }
                     }
                 }
             }
-        } detail: {
+        }
+         detail: {
             Text("Select an item")
         }
     }
